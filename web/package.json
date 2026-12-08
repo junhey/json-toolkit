@@ -4,7 +4,7 @@
   "version": "0.2.0",
   "type": "module",
   "scripts": {
-    "test": "vitest run",
+    "test": "vitest run && node --experimental-strip-types --test src/lib/jsonHighlight.test.ts",
     "test:watch": "vitest",
     "dev": "vite",
     "build": "vite build",

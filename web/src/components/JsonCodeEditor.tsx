@@ -25,11 +25,11 @@ import { useClipboard } from './ToolShell';
 const HIGHLIGHT_CHAR_LIMIT = 8_000_000;
 
 const lightHighlight = HighlightStyle.define([
-  { tag: t.propertyName, color: '#0550ae', fontWeight: '600' },
-  { tag: t.string, color: '#0a7b33' },
-  { tag: t.number, color: '#b45309' },
-  { tag: t.bool, color: '#0550ae', fontWeight: '600' },
-  { tag: t.null, color: '#6b7280', fontWeight: '600' },
+  { tag: t.propertyName, color: '#92278f', fontWeight: '700' },
+  { tag: t.string, color: '#3ab54a', fontWeight: '700' },
+  { tag: t.number, color: '#25aae2', fontWeight: '700' },
+  { tag: t.bool, color: '#f98280', fontWeight: '700' },
+  { tag: t.null, color: '#f1592a', fontWeight: '700' },
   { tag: t.punctuation, color: '#64748b' },
   { tag: t.bracket, color: '#334155' },
   { tag: t.squareBracket, color: '#334155' },
@@ -38,11 +38,11 @@ const lightHighlight = HighlightStyle.define([
 ]);
 
 const darkHighlight = HighlightStyle.define([
-  { tag: t.propertyName, color: '#79b8ff', fontWeight: '600' },
-  { tag: t.string, color: '#56d364' },
-  { tag: t.number, color: '#f0a000' },
-  { tag: t.bool, color: '#79b8ff', fontWeight: '600' },
-  { tag: t.null, color: '#8b949e', fontWeight: '600' },
+  { tag: t.propertyName, color: '#e39ae6', fontWeight: '700' },
+  { tag: t.string, color: '#6dce77', fontWeight: '700' },
+  { tag: t.number, color: '#5ec8f0', fontWeight: '700' },
+  { tag: t.bool, color: '#f9a8a8', fontWeight: '700' },
+  { tag: t.null, color: '#ff8a5c', fontWeight: '700' },
   { tag: t.punctuation, color: '#94a3b8' },
   { tag: t.bracket, color: '#e2e8f0' },
   { tag: t.squareBracket, color: '#e2e8f0' },
@@ -320,14 +320,15 @@ export const JsonCodeEditor = forwardRef<JsonCodeEditorHandle, JsonCodeEditorPro
         }
       });
       return [
-        ...(highlight ? [json()] : []),
+        ...(highlight
+          ? [json(), syntaxHighlighting(isDark ? darkHighlight : lightHighlight, { fallback: false })]
+          : []),
         codeFolding({ placeholderText: '…' }),
         foldGutter({
           openText: '▾',
           closedText: '▸',
         }),
         fillTheme,
-        syntaxHighlighting(isDark ? darkHighlight : lightHighlight),
         Prec.high(pasteHandler),
         updatePath,
         jsonEditorHooks.of({
@@ -377,6 +378,7 @@ export const JsonCodeEditor = forwardRef<JsonCodeEditorHandle, JsonCodeEditorPro
               indentOnInput: true,
               searchKeymap: true,
               foldKeymap: true,
+              syntaxHighlighting: false,
             }}
             extensions={extensions}
             editable={!readOnly}

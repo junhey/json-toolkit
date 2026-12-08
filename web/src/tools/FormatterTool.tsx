@@ -322,7 +322,7 @@ export function FormatterTool() {
           className="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-medium flex items-center gap-1.5"
         >
           <AlignLeft className="w-3.5 h-3.5" />
-          {lang === 'zh' ? '格式化' : 'Format'}
+          {t(lang, 'beautify')}
         </button>
         <button
           type="button"
